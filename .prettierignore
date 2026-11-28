@@ -1,0 +1,6 @@
+# posts are written by hand, and their whitespace can matter
+content/
+dist/
+.astro/
+alicia-notes/
+package-lock.json
