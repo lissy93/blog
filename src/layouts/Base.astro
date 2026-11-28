@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/figtree/wght.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Seo, { type Props } from '../components/Seo.astro';
+import { site } from '../lib/site';
+import '../styles/global.css';
+
+/* links get fetched while they're hovered, so the next page is ready on click */
+const speculation = {
+	prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }]
+};
+---
+
+<!doctype html>
+<html lang={site.locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script is:inline src="/theme.js"></script>
+		{[archivo, figtree].map((href) => (
+			<link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+		))}
+		<Seo {...(Astro.props as Props)} />
+		<script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+	</head>
+	<body>
+		<a class="skip chip" href="#main">
+			Skip to content
+		</a>
+		<Header />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

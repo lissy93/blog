@@ -1,0 +1,128 @@
+---
+import { cleanPath, nav, site } from '../lib/site';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = cleanPath(Astro.url);
+const [first, ...rest] = site.name.split(' ');
+---
+
+<header class="band">
+	<div class="wrap">
+		<a class="brand press" href="/" aria-label={site.name}>
+			<img src="/favicon.svg" alt="" width="36" height="36" />
+			<span class="wordmark" aria-hidden="true">
+				<span>{first}</span> <span>{rest.join(' ')}</span>
+			</span>
+		</a>
+		<nav aria-label="Main">
+			{nav.map(({ href, label, icon }) => {
+				const current = path === href || path.startsWith(`${href}/`);
+				return (
+					<a class="chip" href={href} aria-current={current ? 'page' : undefined}>
+						{current && <span class="pill" />}
+						<span class="label">
+							<Icon path={icon} />
+							{label}
+						</span>
+					</a>
+				);
+			})}
+		</nav>
+		<ThemeToggle place="bar" />
+	</div>
+</header>
+
+<style>
+	header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: var(--layer-bar);
+		view-transition-name: bar;
+	}
+
+	.wrap {
+		container-type: inline-size;
+		display: flex;
+		align-items: center;
+		gap: var(--space-sm);
+		block-size: var(--bar-height);
+	}
+
+	.brand {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: var(--space-sm);
+		margin-inline-end: auto;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* one word per line, like the main site's name */
+	.wordmark {
+		font-size: var(--text-wordmark);
+
+		> span {
+			display: block;
+			font-family: var(--font-display);
+			font-weight: var(--weight-black);
+			font-stretch: var(--stretch-display);
+			letter-spacing: var(--tracking-display);
+			line-height: var(--leading-display);
+		}
+
+		@media (width < 40rem) {
+			display: none;
+		}
+	}
+
+	nav {
+		display: flex;
+		gap: var(--space-xs);
+	}
+
+	.chip {
+		position: relative;
+		isolation: isolate;
+
+		&[aria-current='page'] {
+			color: var(--color-secondary-container);
+		}
+	}
+
+	@container (width < 30rem) {
+		.label :global(.icon) {
+			display: none;
+		}
+	}
+
+	/* the current page's marker, which slides between chips as you move around */
+	.pill {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background: var(--color-on-secondary-container);
+		view-transition-name: nav-pill;
+	}
+
+	/* the shadow waits until the band has slid under the bar */
+	@supports (animation-timeline: view()) and (timeline-scope: --band) {
+		header {
+			animation: lift linear both;
+			animation-timeline: --band;
+			animation-range: exit-crossing 100% exit-crossing calc(100% + 1.5rem);
+		}
+	}
+
+	@keyframes lift {
+		from {
+			box-shadow: none;
+		}
+
+		to {
+			box-shadow: var(--shadow-2);
+		}
+	}
+</style>

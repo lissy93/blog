@@ -1,0 +1,48 @@
+---
+/* a page's title on the pink band, with an optional lede from the slot, and a row of chips */
+type Props = { title: string; links?: { href: string; label: string }[] };
+const { title, links = [] } = Astro.props;
+---
+
+<div class="band masthead">
+	<div class="wrap">
+		<h1>{title}</h1>
+		{Astro.slots.has('default') && (
+			<p class="lede">
+				<slot />
+			</p>
+		)}
+		{links.length > 0 && (
+			<ul class="chips" role="list">
+				{links.map(({ href, label }) => (
+					<li>
+						<a class="chip" href={href}>
+							{label}
+						</a>
+					</li>
+				))}
+			</ul>
+		)}
+	</div>
+</div>
+
+<style>
+	.wrap {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-lg);
+	}
+
+	h1 {
+		font-size: var(--text-title);
+		overflow-wrap: anywhere;
+	}
+
+	.lede {
+		max-inline-size: var(--measure-lede);
+		font-size: var(--text-lede);
+		font-weight: var(--weight-medium);
+		line-height: var(--leading-snug);
+		text-wrap: pretty;
+	}
+</style>

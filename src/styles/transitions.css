@@ -1,0 +1,74 @@
+/* page changes cross-fade without JS, with the bar staying put and the band resizing */
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-group(*) {
+	animation-duration: var(--duration-page);
+	animation-timing-function: var(--ease-in-out);
+}
+
+:root:active-view-transition .masthead {
+	view-transition-name: band;
+}
+
+::view-transition-group(band) {
+	background: var(--color-primary);
+}
+
+::view-transition-image-pair(band) {
+	overflow: clip;
+}
+
+::view-transition-old(band) {
+	animation-duration: var(--duration-fast);
+}
+
+::view-transition-old(root) {
+	animation: fade-out var(--duration-fast) var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+	animation: rise-in var(--duration-page) var(--ease-out) both;
+}
+
+/* a theme change stays put and dissolves from the old colours to the new */
+:root:active-view-transition-type(theme) {
+	&::view-transition-old(*),
+	&::view-transition-new(*) {
+		mix-blend-mode: plus-lighter;
+	}
+
+	&::view-transition-old(*) {
+		animation: fade-out var(--duration-release) var(--ease-in-out) both;
+	}
+
+	&::view-transition-new(*) {
+		animation: fade-in var(--duration-release) var(--ease-in-out) both;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*) {
+		animation: none;
+	}
+}
+
+@keyframes fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes rise-in {
+	from {
+		opacity: 0;
+		translate: 0 var(--rise);
+	}
+}

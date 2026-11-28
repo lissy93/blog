@@ -1,0 +1,44 @@
+<script>
+	/* a copy button on every code block, added by script since it needs the clipboard anyway */
+	for (const pre of document.querySelectorAll('.post pre')) {
+		const block = document.createElement('div');
+		const button = document.createElement('button');
+		block.className = 'code-block';
+		button.className = 'copy chip';
+		button.type = 'button';
+		button.textContent = 'Copy';
+		button.addEventListener('click', async () => {
+			await navigator.clipboard.writeText(pre.textContent ?? '');
+			button.textContent = 'Copied';
+			setTimeout(() => (button.textContent = 'Copy'), 1500);
+		});
+		pre.before(block);
+		block.append(pre, button);
+	}
+</script>
+
+<style is:global>
+	.code-block {
+		position: relative;
+
+		.copy {
+			position: absolute;
+			inset: var(--space-xs) var(--space-xs) auto auto;
+			opacity: 0;
+			transition:
+				opacity var(--duration-fast) var(--ease-out),
+				var(--spring-back);
+		}
+
+		&:hover .copy,
+		.copy:focus-visible {
+			opacity: 1;
+		}
+
+		@media (hover: none) {
+			.copy {
+				opacity: 1;
+			}
+		}
+	}
+</style>

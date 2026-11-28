@@ -1,0 +1,155 @@
+/* the body of a post, kept in its own layer so a post's own styles always win */
+@layer prose {
+	.prose {
+		display: flow-root;
+		overflow-wrap: break-word;
+
+		> * + * {
+			margin-block-start: var(--space-md);
+		}
+
+		:is(h2, h3, h4, h5, h6) {
+			margin-block-start: var(--space-xl);
+			scroll-margin-block-start: var(--space-lg);
+		}
+
+		:is(h1, h2, h3, h4, h5, h6) + * {
+			margin-block-start: var(--space-xs);
+		}
+
+		h1 {
+			font-size: var(--text-headline);
+		}
+
+		:is(h4, h5, h6) {
+			font-size: var(--text-lg);
+			font-weight: var(--weight-heavy);
+		}
+
+		/* shows up beside a heading while it's hovered or focused */
+		.anchor {
+			margin-inline-start: 0.3em;
+			color: var(--color-text-muted);
+			text-decoration: none;
+			opacity: 0;
+			transition: opacity var(--duration-fast) var(--ease-out);
+
+			&::before {
+				content: '#';
+			}
+
+			&:focus-visible {
+				opacity: 1;
+			}
+		}
+
+		:is(h2, h3, h4):hover .anchor {
+			opacity: 1;
+		}
+
+		:is(ul, ol) {
+			padding-inline-start: 1.4em;
+
+			ul,
+			ol {
+				margin-block-start: var(--space-2xs);
+			}
+		}
+
+		li + li {
+			margin-block-start: var(--space-2xs);
+		}
+
+		li::marker {
+			color: var(--color-primary);
+		}
+
+		blockquote {
+			padding-inline-start: var(--space-md);
+			border-inline-start: var(--focus-ring) solid var(--color-primary);
+			color: var(--color-text-muted);
+
+			> * + * {
+				margin-block-start: var(--space-xs);
+			}
+		}
+
+		img {
+			display: inline;
+			vertical-align: middle;
+		}
+
+		:is(iframe, video) {
+			max-inline-size: 100%;
+			border: 0;
+			border-radius: var(--radius-md);
+		}
+
+		hr {
+			margin-block: var(--space-xl);
+			border: 0;
+			border-block-start: var(--border-thin) solid var(--color-border);
+		}
+
+		:not(pre) > code {
+			border-radius: var(--radius-xs);
+			padding: 0.1em 0.35em;
+			background: var(--color-surface-sunken);
+			overflow-wrap: anywhere;
+		}
+
+		kbd {
+			border: var(--border-thin) solid var(--color-border-field);
+			border-block-end-width: 2px;
+			border-radius: var(--radius-xs);
+			padding: 0 0.35em;
+		}
+
+		table {
+			display: block;
+			max-inline-size: 100%;
+			overflow-x: auto;
+			border-collapse: collapse;
+			font-size: var(--text-sm);
+		}
+
+		:is(th, td) {
+			padding: var(--space-xs) var(--space-sm);
+			border: var(--border-thin) solid var(--color-border);
+			text-align: start;
+		}
+
+		th {
+			background: var(--color-surface-sunken);
+		}
+
+		details {
+			border-radius: var(--radius-md);
+			padding: var(--space-xs) var(--space-md);
+			background: var(--color-surface-sunken);
+
+			&[open] > summary {
+				margin-block-end: var(--space-xs);
+			}
+		}
+
+		summary {
+			font-weight: var(--weight-semibold);
+			cursor: pointer;
+		}
+
+		mark {
+			border-radius: var(--radius-xs);
+			background: var(--color-selection);
+			color: inherit;
+		}
+
+		.footnotes {
+			margin-block-start: var(--space-2xl);
+			padding-block-start: var(--space-md);
+			border-block-start: var(--border-thin) solid var(--color-border);
+			color: var(--color-text-muted);
+			font-size: var(--text-sm);
+		}
+	}
+}

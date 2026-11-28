@@ -1,0 +1,43 @@
+---
+import type { Post } from '../lib/posts';
+
+/* the listed posts either side of this one */
+type Props = { newer?: Post; older?: Post };
+const links = [
+	{ post: Astro.props.older, label: 'Older', rel: 'prev' },
+	{ post: Astro.props.newer, label: 'Newer', rel: 'next' }
+].filter((link): link is typeof link & { post: Post } => !!link.post);
+---
+
+{links.length > 0 && (
+	<nav class="pager" aria-label="More posts">
+		{links.map(({ post, label, rel }) => (
+			<a class:list={['card', 'row', rel]} href={post.url} rel={rel}>
+				<span class="label">{label}</span>
+				<span class="title">{post.title}</span>
+			</a>
+		))}
+	</nav>
+)}
+
+<style>
+	.pager {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: var(--space-md);
+		justify-self: stretch;
+	}
+
+	.row {
+		background: var(--color-surface);
+	}
+
+	.next {
+		text-align: end;
+	}
+
+	.label {
+		color: var(--color-text-muted);
+		font-size: var(--text-xs);
+	}
+</style>

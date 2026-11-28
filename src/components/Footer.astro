@@ -1,0 +1,161 @@
+---
+import { getCategories } from '../lib/posts';
+import { elsewhere, site } from '../lib/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const year = new Date().getFullYear();
+const license = `${site.source}/blob/HEAD/LICENSE`;
+const categories = (await getCategories()).filter(({ posts }) => posts.length);
+
+const groups = [
+	{ title: 'Topics', links: categories.map(({ url, title }) => ({ href: url, label: title })) },
+	{
+		title: 'Notes',
+		links: [
+			{ href: '/archive', label: 'Archive' },
+			{ href: '/search', label: 'Search' },
+			{ href: '/feed.xml', label: 'RSS feed' },
+			{ href: '/atom.xml', label: 'Atom feed' }
+		]
+	},
+	{ title: 'Elsewhere', links: elsewhere }
+];
+---
+
+<footer>
+	<div class="wrap">
+		<div class="brand">
+			<a class="name" href="/">
+				{site.name}
+			</a>
+			<ThemeToggle place="footer" />
+			<p>{site.description}</p>
+		</div>
+
+		{groups.map(({ title, links }) => (
+			<nav aria-labelledby={`footer-${title.toLowerCase()}`}>
+				<h2 id={`footer-${title.toLowerCase()}`}>{title}</h2>
+				<ul role="list">
+					{links.map(({ href, label }) => (
+						<li>
+							<a href={href} rel={href.startsWith('http') ? 'me' : undefined}>
+								{label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		))}
+
+		<div class="legal">
+			<small>
+				&copy; {site.since}&ndash;{year} {site.author}
+			</small>
+			<small>
+				<a href={site.source}>Source on GitHub</a>, code under the <a href={license}>MIT license</a>
+			</small>
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer {
+		padding-block: var(--space-2xl) var(--space-lg);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-1);
+		font-size: var(--text-sm);
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+		gap: var(--space-xl) var(--space-lg);
+	}
+
+	/* the name shares its row with the theme toggle, on screens too narrow for it in the bar */
+	.brand {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-content: start;
+		align-items: center;
+		gap: var(--space-xs);
+
+		p {
+			grid-column: 1 / -1;
+			max-inline-size: var(--measure-blurb);
+			color: var(--color-text-muted);
+			line-height: var(--leading-snug);
+		}
+	}
+
+	.name {
+		justify-self: start;
+		color: var(--color-text);
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-weight: var(--weight-heavy);
+		font-stretch: var(--stretch-display);
+		letter-spacing: var(--tracking-tight);
+		text-decoration: none;
+
+		@media (hover: hover) {
+			&:hover {
+				color: var(--color-primary-text);
+			}
+		}
+	}
+
+	h2 {
+		margin-block-end: var(--space-sm);
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		font-weight: var(--weight-semibold);
+		font-stretch: normal;
+		letter-spacing: normal;
+	}
+
+	ul {
+		display: grid;
+		gap: var(--space-2xs);
+	}
+
+	nav a,
+	.legal a {
+		color: var(--color-text-muted);
+		text-decoration-color: transparent;
+
+		@media (hover: hover) {
+			&:hover {
+				color: var(--color-primary-text);
+				text-decoration-color: currentcolor;
+			}
+		}
+	}
+
+	.legal {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2xs) var(--space-lg);
+		padding-block-start: var(--space-lg);
+		border-block-start: var(--border-thin) solid var(--color-border);
+		color: var(--color-text-muted);
+		font-size: var(--text-xs);
+
+		small {
+			font-size: inherit;
+		}
+	}
+
+	@media (width >= 52rem) {
+		.wrap {
+			grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+		}
+
+		.brand {
+			grid-column: auto;
+		}
+	}
+</style>

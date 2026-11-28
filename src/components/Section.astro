@@ -1,0 +1,50 @@
+---
+/* a card with a tonal header strip, and an optional "view all" chip on the right */
+type Props = { title: string; href?: string; action?: string; flush?: boolean };
+const { title, href, action = 'View all', flush = false } = Astro.props;
+const id = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<section class:list={['card', { flush }]} aria-labelledby={id}>
+	<header>
+		<h2 id={id}>{title}</h2>
+		{href && (
+			<a class="chip" href={href}>
+				{action}
+			</a>
+		)}
+	</header>
+	<div class="body">
+		<slot />
+	</div>
+</section>
+
+<style>
+	section {
+		display: flex;
+		flex-direction: column;
+	}
+
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-md);
+		min-block-size: var(--strip-height);
+		padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--card-padding);
+		background: var(--color-secondary-container);
+		color: var(--color-on-secondary-container);
+	}
+
+	h2 {
+		font-size: var(--text-xl);
+	}
+
+	.body {
+		padding: var(--card-padding);
+	}
+
+	.flush .body {
+		padding: var(--space-xs) 0;
+	}
+</style>

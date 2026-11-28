@@ -1,0 +1,53 @@
+---
+import { formatDate } from '../lib/format';
+import type { Post } from '../lib/posts';
+
+type Props = { posts: Post[] };
+const { posts } = Astro.props;
+---
+
+{posts.length ? (
+	<ol role="list">
+		{posts.map((post) => (
+			<li>
+				<a class="row" href={post.url}>
+					<span class="title">{post.title}</span>
+					<time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+					<span class="blurb">{post.summary}</span>
+				</a>
+			</li>
+		))}
+	</ol>
+) : (
+	<p class="empty">Nothing listed here yet.</p>
+)}
+
+<style>
+	a {
+		overflow-wrap: anywhere;
+
+		@media (width >= 40rem) {
+			grid-template-columns: minmax(0, 1fr) auto;
+
+			time {
+				grid-area: 1 / 2;
+				padding-block-start: 0.2em;
+			}
+
+			.blurb {
+				grid-column: 1 / -1;
+			}
+		}
+	}
+
+	time {
+		color: var(--color-text-muted);
+		font-size: var(--text-xs);
+		white-space: nowrap;
+	}
+
+	.empty {
+		padding: var(--space-sm) var(--card-padding);
+		color: var(--color-text-muted);
+	}
+</style>
