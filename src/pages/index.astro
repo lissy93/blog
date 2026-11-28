@@ -1,0 +1,64 @@
+---
+import Masthead from '../components/Masthead.astro';
+import PostList from '../components/PostList.astro';
+import Section from '../components/Section.astro';
+import Base from '../layouts/Base.astro';
+import { postCount } from '../lib/format';
+import { getCategories, getListed } from '../lib/posts';
+import { author, website } from '../lib/seo';
+import { site } from '../lib/site';
+
+const latest = (await getListed()).slice(0, 10);
+const categories = (await getCategories()).filter(({ posts }) => posts.length);
+---
+
+<Base description={site.description} schema={[website, author]}>
+	<Masthead
+		title={site.name}
+		links={categories.map(({ url, title }) => ({ href: url, label: title }))}
+	>
+		{site.description}
+	</Masthead>
+	<div class="wrap page home">
+		<Section title="Latest posts" href="/archive" action="All posts" flush>
+			<PostList posts={latest} />
+		</Section>
+		<Section title="Topics" flush>
+			<ul role="list">
+				{categories.map(({ url, title, description, posts }) => (
+					<li>
+						<a class="row" href={url}>
+							<span class="title">{title}</span>
+							<span class="count">{postCount(posts.length)}</span>
+							<span class="blurb">{description}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</Section>
+	</div>
+</Base>
+
+<style>
+	@media (width >= 56rem) {
+		.home {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: start;
+		}
+	}
+
+	.row {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--space-md);
+	}
+
+	.count {
+		color: var(--color-text-muted);
+		font-size: var(--text-xs);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.blurb {
+		grid-column: 1 / -1;
+	}
+</style>

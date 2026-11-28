@@ -1,0 +1,29 @@
+---
+import Masthead from '../components/Masthead.astro';
+import PostList from '../components/PostList.astro';
+import Section from '../components/Section.astro';
+import Base from '../layouts/Base.astro';
+import { byYear, getListed } from '../lib/posts';
+import { breadcrumbs, collectionPage } from '../lib/seo';
+
+const posts = await getListed();
+const description = `All ${posts.length} posts, newest first.`;
+---
+
+<Base
+	title="Archive"
+	description={description}
+	schema={[
+		collectionPage('Archive', '/archive', posts),
+		breadcrumbs([{ name: 'Archive', path: '/archive' }])
+	]}
+>
+	<Masthead title="Archive">{description}</Masthead>
+	<div class="wrap page">
+		{byYear(posts).map(({ year, posts }) => (
+			<Section title={String(year)} flush>
+				<PostList posts={posts} />
+			</Section>
+		))}
+	</div>
+</Base>

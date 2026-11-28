@@ -1,0 +1,15 @@
+---
+import Masthead from '../components/Masthead.astro';
+import Base from '../layouts/Base.astro';
+
+const links = [
+	{ href: '/', label: 'Go to the homepage' },
+	{ href: '/search', label: 'Search the notes' }
+];
+---
+
+<Base title="Not found" description="That page doesn't exist, or it's moved." noindex>
+	<Masthead title="404" links={links}>
+		That page doesn't exist, or it's moved.
+	</Masthead>
+</Base>

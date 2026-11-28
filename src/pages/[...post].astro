@@ -1,0 +1,204 @@
+---
+import type { CodeLanguage, GetStaticPaths } from 'astro';
+import { Code } from 'astro:components';
+import { render } from 'astro:content';
+import CopyCode from '../components/CopyCode.astro';
+import Pager from '../components/Pager.astro';
+import Toc from '../components/Toc.astro';
+import Base from '../layouts/Base.astro';
+import { formats } from '../lib/formats';
+import { formatDate } from '../lib/format';
+import { getPosts, isListed } from '../lib/posts';
+import { blogPosting, breadcrumbs, cardPath } from '../lib/seo';
+import { codeTheme } from '../lib/shiki';
+
+/* every published post at its URL, with its neighbours among the listed ones for the pager */
+export const getStaticPaths = (async () => {
+	const posts = await getPosts();
+	const listed = posts.filter(isListed);
+
+	return posts.map((post) => {
+		const i = listed.indexOf(post);
+		return {
+			params: { post: post.url.slice(1) },
+			props: {
+				post,
+				newer: i > 0 ? listed[i - 1] : undefined,
+				older: i >= 0 ? listed[i + 1] : undefined
+			}
+		};
+	});
+}) satisfies GetStaticPaths;
+
+const { post, newer, older } = Astro.props;
+const { entry, ext, category } = post;
+const listed = isListed(post);
+
+const rendered = ext === 'md' ? await render(entry) : undefined;
+const headings = rendered?.headings.filter(({ depth }) => depth === 2 || depth === 3) ?? [];
+const toc = post.toc ?? headings.length >= 3;
+const lang = (post.syntax ?? formats[ext]?.lang) as CodeLanguage;
+---
+
+<Base
+	title={post.title}
+	description={post.summary}
+	canonical={post.canonical}
+	image={post.image}
+	imageAlt={post.imageAlt}
+	card={cardPath(post.url)}
+	noindex={!listed}
+	article={{
+		published: post.date,
+		modified: post.updated,
+		section: category?.title,
+		tags: post.tags
+	}}
+	schema={[
+		blogPosting(post),
+		breadcrumbs([
+			...(category ? [{ name: category.title, path: category.url }] : []),
+			{ name: post.title, path: post.url }
+		])
+	]}
+>
+	<article class="post" data-pagefind-body={listed ? '' : undefined}>
+		<header class="band masthead">
+			<div class="wrap">
+				{category && (
+					<a class="chip" href={category.url}>
+						{category.title}
+					</a>
+				)}
+				<h1>{post.title}</h1>
+				<p class="meta" data-pagefind-ignore>
+					<time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+					{post.updated && (
+						<span>
+							Updated <time datetime={post.updated.toISOString()}>{formatDate(post.updated)}</time>
+						</span>
+					)}
+					{ext === 'md' ? <span>{post.minutes} min read</span> : <span>.{ext} file</span>}
+					{post.status === 'draft' && <strong>Draft, only shown in dev</strong>}
+				</p>
+			</div>
+		</header>
+
+		<div class:list={['wrap', 'page', 'layout', { 'has-toc': toc }]}>
+			{toc && <Toc headings={headings} />}
+			<div class="card body">
+				{rendered && (
+					<div class="prose">
+						<rendered.Content />
+					</div>
+				)}
+				{!rendered && (
+					<div class="file">
+						<header>
+							<span>
+								{post.slug}.{ext}
+							</span>
+							<a class="chip tonal" href={post.rawUrl}>
+								Raw file
+							</a>
+						</header>
+						{lang === 'text' ? (
+							<pre>{entry.body}</pre>
+						) : (
+							<Code code={entry.body ?? ''} lang={lang} theme={codeTheme} />
+						)}
+					</div>
+				)}
+			</div>
+			<footer class="extras" data-pagefind-ignore>
+				{post.tags.length > 0 && (
+					<ul class="chips" role="list" aria-label="Tags">
+						{post.tags.map((tag) => (
+							<li>
+								<a class="chip tonal" href={`/tags/${tag}`}>
+									#{tag}
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
+				{rendered && (
+					<a class="source" href={post.rawUrl}>
+						View the markdown
+					</a>
+				)}
+				{listed && <Pager newer={newer} older={older} />}
+			</footer>
+		</div>
+	</article>
+	<CopyCode />
+</Base>
+
+<style>
+	.masthead .wrap {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-md);
+	}
+
+	h1 {
+		max-inline-size: var(--measure-title);
+		font-size: var(--text-post);
+		overflow-wrap: anywhere;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2xs) var(--space-md);
+		font-size: var(--text-sm);
+		font-weight: var(--weight-medium);
+	}
+
+	.layout {
+		grid-template-columns: minmax(0, var(--width-article));
+		justify-content: center;
+
+		@media (width >= 64rem) {
+			&.has-toc {
+				grid-template-columns: minmax(0, var(--width-article)) var(--width-aside);
+			}
+
+			.toc {
+				grid-area: 1 / 2 / span 2;
+				align-self: start;
+				position: sticky;
+				inset-block-start: calc(var(--bar-height) + var(--space-lg));
+				max-block-size: calc(100svh - var(--bar-height) - var(--space-2xl));
+				overflow-y: auto;
+			}
+		}
+	}
+
+	/* some older posts are wider than the column, so they scroll rather than get cut off */
+	.body {
+		padding: clamp(var(--card-padding), 4vw, var(--space-2xl));
+		overflow-x: auto;
+	}
+
+	.file header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-md);
+		margin-block-end: var(--space-sm);
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		overflow-wrap: anywhere;
+	}
+
+	.extras {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-md);
+	}
+
+	.source {
+		font-size: var(--text-sm);
+	}
+</style>

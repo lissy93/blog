@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Masthead from '../../components/Masthead.astro';
+import PostList from '../../components/PostList.astro';
+import Section from '../../components/Section.astro';
+import Base from '../../layouts/Base.astro';
+import { postCount } from '../../lib/format';
+import { getTags } from '../../lib/posts';
+import { collectionPage } from '../../lib/seo';
+
+export const getStaticPaths = (async () =>
+	(await getTags()).map(({ tag, url, posts }) => ({
+		params: { tag },
+		props: { tag, url, posts }
+	}))) satisfies GetStaticPaths;
+
+const { tag, url, posts } = Astro.props;
+const title = `Tagged ${tag}`;
+---
+
+<Base
+	title={title}
+	description={`Posts tagged ${tag}.`}
+	noindex={!posts.length}
+	schema={[collectionPage(title, url, posts)]}
+>
+	<Masthead title={`#${tag}`} />
+	<div class="wrap page">
+		<Section title={postCount(posts.length)} flush>
+			<PostList posts={posts} />
+		</Section>
+	</div>
+</Base>

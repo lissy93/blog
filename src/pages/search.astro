@@ -1,0 +1,152 @@
+---
+import Masthead from '../components/Masthead.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+
+<Base title="Search" description="Search every listed post on the blog.">
+	<Masthead title="Search" />
+	<div class="wrap page">
+		<div class="card search">
+			<form action="https://duckduckgo.com/" method="get" role="search">
+				<label for="query">Search the notes</label>
+				<div class="field">
+					<input id="query" name="q" type="search" autocomplete="off" required />
+					<input type="hidden" name="sites" value={new URL(site.url).host} />
+					<button class="action press" type="submit">
+						Search
+					</button>
+				</div>
+				<p class="hint">Without JavaScript, this searches the site on DuckDuckGo.</p>
+			</form>
+			<p class="status" role="status"></p>
+			<ol class="results" role="list"></ol>
+		</div>
+	</div>
+</Base>
+
+<script>
+	import { postCount } from '../lib/format';
+
+	type Result = { url: string; excerpt: string; meta: { title?: string } };
+	type Pagefind = {
+		debouncedSearch: (
+			query: string
+		) => Promise<{ results: { data: () => Promise<Result> }[] } | null>;
+	};
+
+	const form = document.querySelector<HTMLFormElement>('.search form')!;
+	const input = form.querySelector<HTMLInputElement>('#query')!;
+	const status = document.querySelector('.search .status')!;
+	const list = document.querySelector('.search .results')!;
+
+	/* one row per result, built from Pagefind's own excerpts, which mark the matched words */
+	function row({ url, excerpt, meta }: Result) {
+		const item = document.createElement('li');
+		item.innerHTML = '<a class="row"><span class="title"></span><span class="blurb"></span></a>';
+		item.querySelector('a')!.href = url;
+		item.querySelector('.title')!.textContent = meta.title ?? url;
+		item.querySelector('.blurb')!.innerHTML = excerpt;
+		return item;
+	}
+
+	async function search(pagefind: Pagefind) {
+		const query = input.value.trim();
+		history.replaceState(null, '', query ? `?q=${encodeURIComponent(query)}` : location.pathname);
+		const found = query ? await pagefind.debouncedSearch(query) : { results: [] };
+		if (!found) return;
+
+		const results = await Promise.all(found.results.slice(0, 20).map((result) => result.data()));
+		list.replaceChildren(...results.map(row));
+		status.textContent = query ? `${postCount(found.results.length)} found` : '';
+	}
+
+	/* the index only exists after a build, so in dev the form keeps going to DuckDuckGo */
+	const index = '/pagefind/pagefind.js';
+	import(/* @vite-ignore */ index)
+		.then((pagefind: Pagefind) => {
+			form.addEventListener('submit', (event) => event.preventDefault());
+			input.addEventListener('input', () => search(pagefind));
+			input.value = new URLSearchParams(location.search).get('q') ?? '';
+			if (input.value) search(pagefind);
+		})
+		.catch(() => {});
+</script>
+
+<style>
+	.search {
+		display: grid;
+		gap: var(--space-md);
+		padding: var(--card-padding);
+	}
+
+	form {
+		display: grid;
+		gap: var(--space-xs);
+	}
+
+	label {
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+	}
+
+	.field {
+		display: flex;
+		gap: var(--space-xs);
+	}
+
+	input[type='search'] {
+		flex: 1;
+		min-inline-size: 0;
+		border: var(--border-thin) solid var(--color-border-field);
+		border-radius: var(--radius-md);
+		padding: var(--space-xs) var(--space-sm);
+		background: var(--color-surface-sunken);
+		transition: border-color var(--duration-fast) var(--ease-out);
+
+		@media (hover: hover) {
+			&:hover {
+				border-color: var(--color-primary-text);
+			}
+		}
+	}
+
+	.action {
+		border-radius: var(--radius-md);
+		padding: var(--space-xs) var(--space-lg);
+		background: var(--color-action);
+		color: var(--color-on-action);
+		font-family: var(--font-display);
+		font-size: var(--text-sm);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	.hint {
+		color: var(--color-text-muted);
+		font-size: var(--text-xs);
+
+		@media (scripting: enabled) {
+			display: none;
+		}
+	}
+
+	.status {
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.results {
+		display: grid;
+		margin-inline: calc(var(--card-padding) * -1);
+
+		:global(mark) {
+			background: var(--color-selection);
+			color: inherit;
+		}
+	}
+</style>

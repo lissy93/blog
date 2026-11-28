@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Masthead from '../../components/Masthead.astro';
+import PostList from '../../components/PostList.astro';
+import Section from '../../components/Section.astro';
+import Base from '../../layouts/Base.astro';
+import { postCount } from '../../lib/format';
+import { getCategories } from '../../lib/posts';
+import { breadcrumbs, cardPath, collectionPage } from '../../lib/seo';
+
+export const getStaticPaths = (async () =>
+	(await getCategories()).map((category) => ({
+		params: { category: category.id },
+		props: { category }
+	}))) satisfies GetStaticPaths;
+
+const { category } = Astro.props;
+const { title, description, url, posts } = category;
+---
+
+<Base
+	title={title}
+	description={description}
+	noindex={!posts.length}
+	feed={posts.length ? `${url}/feed.xml` : undefined}
+	card={cardPath(url)}
+	schema={[collectionPage(title, url, posts), breadcrumbs([{ name: title, path: url }])]}
+>
+	<Masthead title={title}>{description}</Masthead>
+	<div class="wrap page">
+		<Section title={postCount(posts.length)} flush>
+			<PostList posts={posts} />
+		</Section>
+	</div>
+</Base>
