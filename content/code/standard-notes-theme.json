@@ -1,0 +1,23 @@
+---
+title: Standard-Notes-theme
+date: 2021-03-13
+status: unlisted
+legacy:
+  tokens: ['9Nggclsf0G']
+---
+{
+  "identifier": "com.aliciasykes.callisto",
+  "name": "Callisto",
+  "content_type": "SN|Theme",
+  "version": "1.0.11",
+  "description": "Dusty background with teal accents",
+	"url": "https://raw.githubusercontent.com/Lissy93/callisto-theme-standard-notes/master/main.css",
+  "latest_url": "https://raw.githubusercontent.com/Lissy93/callisto-theme-standard-notes/master/callisto-theme.json",
+  "download_url": "https://github.com/Lissy93/callisto-theme-standard-notes/archive/refs/tags/1.0.11.zip",
+	"dock_icon": {
+		"type": "circle",
+   	"background_color": "#0b1021",
+   	"foreground_color": "#d6085a",
+   	"border_color": "#1EE3B5"
+	}
+}
