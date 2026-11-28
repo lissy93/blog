@@ -1,0 +1,214 @@
+# Builds, tests and publishes the multi-arch Docker image
+#
+# Triggered by:
+# - Pushes to master that change the site, publishing :latest and :sha-<commit>
+# - Version tags (X.Y.Z), publishing :X.Y.Z, :X.Y and :X
+# - PRs that change the site or image, which are built and tested, but not published
+# - A weekly cron, which rescans the image, and fails on fixable HIGH or CRITICAL CVEs
+# - Manual dispatch, which republishes master
+#
+# The site is static, so it's built once natively, then copied into an nginx image
+# for each platform, with no emulation needed. Nothing is pushed until the amd64
+# image has passed the smoke tests (docker/test.sh), and been scanned by Trivy
+name: 🐳 Docker
+
+on:
+  push:
+    branches: [master]
+    tags: ['*.*.*']
+    paths:
+      - 'content/**'
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.ts'
+      - 'tsconfig.json'
+      - 'docker/**'
+      - '.github/workflows/docker.yml'
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.ts'
+      - 'tsconfig.json'
+      - 'docker/**'
+      - '.github/workflows/docker.yml'
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  TEST_IMAGE: notes:test
+
+jobs:
+  # Build, smoke test and scan the image, without needing write access to anything
+  test:
+    name: 🧪 Build & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      DOCKER_BUILD_SUMMARY: 'false'
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+    steps:
+      - name: 🛎️ Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 📏 Lint Dockerfile
+        uses: hadolint/hadolint-action@v3.5.0
+        with:
+          dockerfile: docker/Dockerfile
+
+      - name: 🔧 Set up Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: 🔨 Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          load: true
+          tags: ${{ env.TEST_IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: 🩺 Smoke test
+        run: docker/test.sh "$TEST_IMAGE"
+
+      - name: 🛡️ Scan for vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.TEST_IMAGE }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: ${{ github.event_name == 'schedule' && '1' || '0' }}
+
+  # Build every platform and push, reusing the tested layers from the cache
+  publish:
+    name: 🚀 Publish
+    needs: test
+    if: >-
+      github.event_name != 'pull_request' && github.event_name != 'schedule' &&
+      (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write # push the image to GHCR
+      id-token: write # sign attestations, keylessly
+      attestations: write # store the provenance attestation
+    env:
+      DOCKER_BUILD_SUMMARY: 'false'
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+      DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
+      HAS_DH: ${{ vars.DOCKER_USERNAME != '' && secrets.DOCKER_PASSWORD != '' }}
+    steps:
+      - name: 🛎️ Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Registries require lowercase names, and the repo owner isn't
+      - name: 🏷️ Resolve image names
+        id: image
+        env:
+          DH_REPO: ${{ vars.DOCKER_REPO || 'lissy93/notes' }}
+        run: |
+          echo "ghcr=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "dockerhub=${DH_REPO,,}" >> "$GITHUB_OUTPUT"
+
+      - name: 🔧 Set up Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: 🔑 Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Docker Hub is optional, so it's skipped until its credentials are set
+      - name: 🔑 Log in to Docker Hub
+        if: env.HAS_DH == 'true'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: 🗂️ Generate tags and labels
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: |
+            ${{ steps.image.outputs.ghcr }}
+            ${{ env.HAS_DH == 'true' && steps.image.outputs.dockerhub || '' }}
+          tags: |
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
+            type=sha,enable=${{ github.ref == 'refs/heads/master' }}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+          flavor: latest=false
+
+      - name: 🚀 Build and push
+        id: push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          cache-from: type=gha
+          provenance: mode=max
+          sbom: true
+
+      - name: 🪪 Attest build provenance
+        id: attest
+        continue-on-error: true
+        uses: actions/attest@v4
+        with:
+          subject-name: ${{ steps.image.outputs.ghcr }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+      - name: 📋 Job summary
+        if: always() && steps.push.outputs.digest != ''
+        env:
+          IMAGE: ${{ steps.image.outputs.ghcr }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+          ATTEST: ${{ steps.attest.outcome }}
+        run: |
+          {
+            echo "## 🐳 Published \`$IMAGE\`"
+            echo
+            echo "**Digest:** \`$DIGEST\` (provenance: $ATTEST)"
+            echo
+            echo '```'
+            echo "$TAGS"
+            echo '```'
+            echo
+            echo "Verify it with:"
+            echo '```bash'
+            echo "gh attestation verify oci://$IMAGE@$DIGEST --repo $GITHUB_REPOSITORY"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

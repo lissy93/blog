@@ -1,0 +1,8 @@
+# zizmor config, for the static analysis of our GH Actions workflows
+# Run with: `zizmor .github/workflows/`. The CI runs it whenever a workflow changes
+
+# unpinned-uses is off, since actions are pinned to a release tag,
+# and pinning to a hash means bumping every one for each patch release
+rules:
+  unpinned-uses:
+    disable: true

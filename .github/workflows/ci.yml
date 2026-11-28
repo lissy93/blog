@@ -1,0 +1,249 @@
+# CI checks to run on PRs and pushes to master, or manually via workflow_dispatch
+#
+# The build job also runs the tests, since half of them check the built site:
+# every old Listed URL still resolves, links and anchors work, unlisted posts stay
+# out of listings, raw files match their posts, and /feed has what the main site reads
+name: 🚦 CI
+
+on:
+  pull_request:
+    branches: ['master']
+  push:
+    branches: ['master']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: 🔎 Detect Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lockfile: ${{ steps.filter.outputs.lockfile }}
+      workflows: ${{ steps.filter.outputs.workflows }}
+      site: ${{ steps.filter.outputs.site }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Filter Paths
+        uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            lockfile:
+              - 'package-lock.json'
+            workflows:
+              - '.github/workflows/**'
+            site:
+              - 'content/**'
+              - 'src/**'
+              - 'public/**'
+              - 'scripts/**'
+              - 'tests/**'
+              - 'package.json'
+              - 'package-lock.json'
+              - '*.config.*'
+              - 'tsconfig.json'
+              - 'vercel.ts'
+
+  lint:
+    name: 🛡️ Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: changes
+    if: needs.changes.outputs.site == 'true' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Prettier and ESLint
+        run: npm run lint
+
+  typecheck:
+    name: 🦴 Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: changes
+    if: needs.changes.outputs.site == 'true' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run astro check
+        run: npm run check
+
+  build:
+    name: 🏗️ Build and Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: changes
+    if: needs.changes.outputs.site == 'true' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Site
+        run: npm run build
+
+      - name: Run Tests
+        run: npm test
+
+      - name: Check Vercel Config
+        run: npx @vercel/config validate
+
+  dependency-review:
+    name: 🔒 Dependency Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: changes
+    if: needs.changes.outputs.lockfile == 'true' && github.event_name == 'pull_request'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # the allowed two are in build tools (@vercel/config and satori), so never reach the site
+      - name: Review Dependencies
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: moderate
+          allow-ghsas: GHSA-9wv6-86v2-598j, GHSA-px8p-9vwx-vf98
+
+  secret-scan:
+    name: 🔑 Secret Scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan PR Diff for Secrets
+        uses: trufflesecurity/trufflehog@v3.99.7
+        with:
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}
+          extra_args: --only-verified
+
+  workflow-audit:
+    name: 🛠️ Workflow Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.workflows == 'true' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run Actionlint
+        uses: raven-actions/actionlint@v2
+        with:
+          fail-on-error: true
+
+      - name: Run Zizmor
+        uses: zizmorcore/zizmor-action@v0.8.0
+        with:
+          inputs: .github/workflows/
+          advanced-security: false
+          annotations: true
+
+  # Renders a summary of all checks, and fails if any failed or timed out (which shows as cancelled),
+  # so it can be the one required check
+  summary:
+    name: 📋 Summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    needs:
+      - changes
+      - lint
+      - typecheck
+      - build
+      - dependency-review
+      - secret-scan
+      - workflow-audit
+    steps:
+      - name: Render Summary
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          label() {
+            case "$1" in
+              changes) echo "🔎 Detect Changes" ;;
+              lint) echo "🛡️ Lint" ;;
+              typecheck) echo "🦴 Typecheck" ;;
+              build) echo "🏗️ Build and Test" ;;
+              dependency-review) echo "🔒 Dependency Audit" ;;
+              secret-scan) echo "🔑 Secret Scan" ;;
+              workflow-audit) echo "🛠️ Workflow Audit" ;;
+              *) echo "$1" ;;
+            esac
+          }
+          status() {
+            case "$1" in
+              success) echo "✅ Passed" ;;
+              skipped) echo "⏭️ Skipped" ;;
+              cancelled) echo "🚫 Cancelled" ;;
+              failure) echo "❌ Failed" ;;
+              *) echo "❔ $1" ;;
+            esac
+          }
+          {
+            echo "## CI Summary"
+            echo ""
+            echo "| Check | Status |"
+            echo "|-------|--------|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for job in $(echo "$NEEDS" | jq -r 'keys[]'); do
+            result=$(echo "$NEEDS" | jq -r --arg j "$job" '.[$j].result')
+            echo "| $(label "$job") | $(status "$result") |" >> "$GITHUB_STEP_SUMMARY"
+          done
+          if echo "$NEEDS" | jq -e 'any(.[]; .result == "failure" or .result == "cancelled")' >/dev/null; then exit 1; fi
