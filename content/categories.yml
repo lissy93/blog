@@ -1,0 +1,23 @@
+# Each folder in content/ is a category, shown on the homepage in this order.
+# Posts in uncategorized/ have none, and keep their path in there, so uncategorized/a/b.md is /a/b
+code:
+  title: Code
+  description: Snippets, components and write-ups of things I've built.
+tools:
+  title: Tools
+  description: Dev tools, CLI apps, shortcuts and tips for getting more out of them.
+self-hosting:
+  title: Self-hosting
+  description: Running your own services, on everything from a Pi to a firewall.
+security:
+  title: Security
+  description: Privacy, security, and keeping your data your own.
+lists:
+  title: Lists
+  description: Collections of links, apps and resources worth knowing about.
+thoughts:
+  title: Thoughts
+  description: Opinions, rants, and the odd bit of reflection.
+life:
+  title: Life
+  description: Everything that isn't tech.
