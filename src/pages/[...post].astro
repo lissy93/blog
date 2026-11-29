@@ -62,14 +62,10 @@ const lang = (post.syntax ?? formats[ext]?.lang) as CodeLanguage;
 		])
 	]}
 >
+	<div class="band masthead"></div>
 	<article class="post" data-pagefind-body={listed ? '' : undefined}>
-		<header class="band masthead">
-			<div class="wrap">
-				{category && (
-					<a class="chip" href={category.url}>
-						{category.title}
-					</a>
-				)}
+		<div class:list={['wrap', 'page', 'layout', { 'has-toc': toc }]}>
+			<header class="intro">
 				<h1>{post.title}</h1>
 				<p class="meta" data-pagefind-ignore>
 					<time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
@@ -79,12 +75,14 @@ const lang = (post.syntax ?? formats[ext]?.lang) as CodeLanguage;
 						</span>
 					)}
 					{ext === 'md' ? <span>{post.minutes} min read</span> : <span>.{ext} file</span>}
+					{category && (
+						<span>
+							Filed under <a href={category.url}>{category.title}</a>
+						</span>
+					)}
 					{post.status === 'draft' && <strong>Draft, only shown in dev</strong>}
 				</p>
-			</div>
-		</header>
-
-		<div class:list={['wrap', 'page', 'layout', { 'has-toc': toc }]}>
+			</header>
 			{toc && <Toc headings={headings} />}
 			<div class="card body">
 				{rendered && (
@@ -135,22 +133,26 @@ const lang = (post.syntax ?? formats[ext]?.lang) as CodeLanguage;
 </Base>
 
 <style>
-	.masthead .wrap {
+	.intro {
+		grid-column: 1 / -1;
 		display: grid;
 		justify-items: start;
 		gap: var(--space-md);
+		padding-block-end: var(--space-sm);
 	}
 
 	h1 {
 		max-inline-size: var(--measure-title);
 		font-size: var(--text-post);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2xs) var(--space-md);
+		color: var(--color-text-muted);
 		font-size: var(--text-sm);
 		font-weight: var(--weight-medium);
 	}
@@ -165,7 +167,7 @@ const lang = (post.syntax ?? formats[ext]?.lang) as CodeLanguage;
 			}
 
 			.toc {
-				grid-area: 1 / 2 / span 2;
+				grid-area: 2 / 2 / span 2;
 				align-self: start;
 				position: sticky;
 				inset-block-start: calc(var(--bar-height) + var(--space-lg));

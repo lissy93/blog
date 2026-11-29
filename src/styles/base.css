@@ -149,6 +149,14 @@
 			background: linear-gradient(var(--color-primary), transparent);
 			pointer-events: none;
 		}
+
+		&:empty {
+			padding: 0;
+
+			&::before {
+				content: none;
+			}
+		}
 	}
 
 	/* the content column under each page's band */
