@@ -14,7 +14,10 @@ const fixed: Redirect[] = [
 ];
 
 /* served in place rather than redirected, since the main site and old subscribers read /feed */
-export const rewrites = [{ from: '/feed', to: '/feed.xml' }];
+export const rewrites = [
+	{ from: '/feed', to: '/feed.xml' },
+	{ from: '/feed.rss', to: '/feed.xml' }
+];
 
 /* every redirect, from post frontmatter plus the fixed list, checked for clashes */
 export function loadRedirects(root = process.cwd()): Redirect[] {

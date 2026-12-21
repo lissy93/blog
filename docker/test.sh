@@ -58,6 +58,7 @@ check "Drops a trailing slash" 'moved /code/ /code'
 
 echo "📦 Files"
 check "Serves the RSS feed at /feed" '[ "$(status /feed)" = 200 ] && body /feed | grep -q "<rss version=\"2.0\""'
+check "Serves it at Listed's old /feed.rss too" '[ "$(status /feed.rss)" = 200 ] && body /feed.rss | grep -q "<rss version=\"2.0\""'
 check "Serves raw CSS as CSS" 'header /code/callisto-listed.css content-type | grep -q "^text/css"'
 check "Serves raw markdown as text" 'header /code/astro-is-pretty-cool.md content-type | grep -q "^text/plain; charset=utf-8"'
 check "Serves raw YAML as text" 'header /self-hosting/dashy-bookmarks-config.yml content-type | grep -q "^text/plain"'
