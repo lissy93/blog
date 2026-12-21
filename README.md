@@ -74,6 +74,7 @@ npm run dev
 
 - `npm run dev` - Starts the dev server, with hot reload and drafts
 - `npm run new -- <topic> "<title>"` - Starts a new draft post
+- `npm run vercel` - Updates `vercel.json`, after you change a post's `aliases`
 - `npm run build` - Builds the site to `dist/`, along with its search index
 - `npm run preview` - Previews the production build locally
 - `npm run check` - Type checks with astro check
@@ -89,7 +90,8 @@ npm run dev
 
 #### Option 1 - Vercel
 
-Import the repo into Vercel. [`vercel.ts`](vercel.ts) sets up the build, headers, and a redirect for every old URL.
+Import the repo into Vercel. [`vercel.json`](vercel.json) sets up the build, headers, and a redirect for every old URL.
+It's made from the posts by `npm run vercel`, and the tests fail if it's out of date.
 
 #### Option 2 - Docker
 

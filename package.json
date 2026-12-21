@@ -12,6 +12,7 @@
 		"build": "astro build && pagefind --site dist",
 		"preview": "astro preview",
 		"new": "node scripts/new-post.ts",
+		"vercel": "node scripts/vercel.ts",
 		"check": "astro check",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",

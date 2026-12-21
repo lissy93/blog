@@ -1,0 +1,1677 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"framework": "astro",
+	"buildCommand": "npm run build",
+	"outputDirectory": "dist",
+	"cleanUrls": true,
+	"trailingSlash": false,
+	"redirects": [
+		{
+			"source": "/all",
+			"destination": "/archive",
+			"statusCode": 301
+		},
+		{
+			"source": "/author-sitemap.xml",
+			"destination": "/sitemap.xml",
+			"statusCode": 301
+		},
+		{
+			"source": "/tip",
+			"destination": "/",
+			"statusCode": 302
+		},
+		{
+			"source": "/subscribe",
+			"destination": "/",
+			"statusCode": 302
+		},
+		{
+			"source": "/guestbook",
+			"destination": "/",
+			"statusCode": 302
+		},
+		{
+			"source": "/authors/9907/:rest*",
+			"destination": "/",
+			"statusCode": 302
+		},
+		{
+			"source": "/51203/astro-is-pretty-cool",
+			"destination": "/code/astro-is-pretty-cool",
+			"statusCode": 301
+		},
+		{
+			"source": "/51203/:rest*",
+			"destination": "/code/astro-is-pretty-cool",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/LxO8yHsB9E",
+			"destination": "/code/bullet-point-converter",
+			"statusCode": 301
+		},
+		{
+			"source": "/LxO8yHsB9E",
+			"destination": "/code/bullet-point-converter",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/cp4JphXIAv",
+			"destination": "/code/callisto-listed.css",
+			"statusCode": 301
+		},
+		{
+			"source": "/cp4JphXIAv",
+			"destination": "/code/callisto-listed.css",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/ym6ouOts4E",
+			"destination": "/code/code-snippets",
+			"statusCode": 301
+		},
+		{
+			"source": "/ym6ouOts4E",
+			"destination": "/code/code-snippets",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/skiBlOFmN5",
+			"destination": "/code/color-palette-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/skiBlOFmN5",
+			"destination": "/code/color-palette-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/YhDV7dKSXZ",
+			"destination": "/code/credit-card-validator-py",
+			"statusCode": 301
+		},
+		{
+			"source": "/YhDV7dKSXZ",
+			"destination": "/code/credit-card-validator-py",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/I0IyY6KiRc",
+			"destination": "/code/css-glitch-text-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/I0IyY6KiRc",
+			"destination": "/code/css-glitch-text-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/KziGHzLqQ1",
+			"destination": "/code/css-pulsing-text-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/KziGHzLqQ1",
+			"destination": "/code/css-pulsing-text-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/18756/custom-styling-for-listed-blog",
+			"destination": "/code/custom-styling-for-listed",
+			"statusCode": 301
+		},
+		{
+			"source": "/18756/:rest*",
+			"destination": "/code/custom-styling-for-listed",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/Tjdj2t6Ofi",
+			"destination": "/code/easy-css-theme-switching",
+			"statusCode": 301
+		},
+		{
+			"source": "/Tjdj2t6Ofi",
+			"destination": "/code/easy-css-theme-switching",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/bSvDC86ebq",
+			"destination": "/code/emoji-title-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/bSvDC86ebq",
+			"destination": "/code/emoji-title-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/6VUcN0IvVj",
+			"destination": "/code/error-handler-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/6VUcN0IvVj",
+			"destination": "/code/error-handler-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/38041/fun-with-console-log",
+			"destination": "/code/fun-with-console-log",
+			"statusCode": 301
+		},
+		{
+			"source": "/38041/:rest*",
+			"destination": "/code/fun-with-console-log",
+			"statusCode": 301
+		},
+		{
+			"source": "/18611/fun-with-real-time-data",
+			"destination": "/code/fun-with-real-time-data",
+			"statusCode": 301
+		},
+		{
+			"source": "/18611/:rest*",
+			"destination": "/code/fun-with-real-time-data",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/7iI4p1J9RS",
+			"destination": "/code/gen-unique-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/7iI4p1J9RS",
+			"destination": "/code/gen-unique-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/jEDDusby79",
+			"destination": "/code/json2array-js",
+			"statusCode": 301
+		},
+		{
+			"source": "/jEDDusby79",
+			"destination": "/code/json2array-js",
+			"statusCode": 301
+		},
+		{
+			"source": "/16769/key-mirror-ts",
+			"destination": "/code/key-mirror-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/16769/:rest*",
+			"destination": "/code/key-mirror-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/g3EKNSBcnX",
+			"destination": "/code/listed-blog-custom-styles.css",
+			"statusCode": 301
+		},
+		{
+			"source": "/g3EKNSBcnX",
+			"destination": "/code/listed-blog-custom-styles.css",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/CnFbLUep7C",
+			"destination": "/code/listed-grid-dark-theme",
+			"statusCode": 301
+		},
+		{
+			"source": "/CnFbLUep7C",
+			"destination": "/code/listed-grid-dark-theme",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/cfEwciHKJu",
+			"destination": "/code/media-queries-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/cfEwciHKJu",
+			"destination": "/code/media-queries-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/xF7eYzW8yO",
+			"destination": "/code/my-thoughts-on-sveltekit-1-0",
+			"statusCode": 301
+		},
+		{
+			"source": "/xF7eYzW8yO",
+			"destination": "/code/my-thoughts-on-sveltekit-1-0",
+			"statusCode": 301
+		},
+		{
+			"source": "/49557/my-thoughts-on-tailwind",
+			"destination": "/code/my-thoughts-on-tailwind",
+			"statusCode": 301
+		},
+		{
+			"source": "/49557/:rest*",
+			"destination": "/code/my-thoughts-on-tailwind",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/iTehxyGqV1",
+			"destination": "/code/neat-things-you-can-do-with-the-browser-api",
+			"statusCode": 301
+		},
+		{
+			"source": "/iTehxyGqV1",
+			"destination": "/code/neat-things-you-can-do-with-the-browser-api",
+			"statusCode": 301
+		},
+		{
+			"source": "/28300/npm-dependency-security-best-practices",
+			"destination": "/code/npm-dependency-security-best-practices",
+			"statusCode": 301
+		},
+		{
+			"source": "/28300/:rest*",
+			"destination": "/code/npm-dependency-security-best-practices",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/kqwVofIXQu",
+			"destination": "/code/npm-dependency-security-best-practices",
+			"statusCode": 301
+		},
+		{
+			"source": "/kqwVofIXQu",
+			"destination": "/code/npm-dependency-security-best-practices",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/r3T4Sbk1QG",
+			"destination": "/code/pure-css-wave-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/r3T4Sbk1QG",
+			"destination": "/code/pure-css-wave-animation",
+			"statusCode": 301
+		},
+		{
+			"source": "/16564/react-grid-system",
+			"destination": "/code/react-grid-system",
+			"statusCode": 301
+		},
+		{
+			"source": "/16564/:rest*",
+			"destination": "/code/react-grid-system",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/YcUgsjeFPh",
+			"destination": "/code/saving-user-preferences-with-local-storage",
+			"statusCode": 301
+		},
+		{
+			"source": "/YcUgsjeFPh",
+			"destination": "/code/saving-user-preferences-with-local-storage",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/4afF0S2tfa",
+			"destination": "/code/secure-error-handling",
+			"statusCode": 301
+		},
+		{
+			"source": "/4afF0S2tfa",
+			"destination": "/code/secure-error-handling",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/A0faoa7l9I",
+			"destination": "/code/secure-logging-in-javascript",
+			"statusCode": 301
+		},
+		{
+			"source": "/A0faoa7l9I",
+			"destination": "/code/secure-logging-in-javascript",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/zmVGet1AlP",
+			"destination": "/code/sentiment-analysis-example-js",
+			"statusCode": 301
+		},
+		{
+			"source": "/zmVGet1AlP",
+			"destination": "/code/sentiment-analysis-example-js",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/YG6zhBpdZY",
+			"destination": "/code/sizes-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/YG6zhBpdZY",
+			"destination": "/code/sizes-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/ws16hyIrmT",
+			"destination": "/code/standard-notes-theme-css",
+			"statusCode": 301
+		},
+		{
+			"source": "/ws16hyIrmT",
+			"destination": "/code/standard-notes-theme-css",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/9Nggclsf0G",
+			"destination": "/code/standard-notes-theme.json",
+			"statusCode": 301
+		},
+		{
+			"source": "/9Nggclsf0G",
+			"destination": "/code/standard-notes-theme.json",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/oZST1BfZfb",
+			"destination": "/code/svelte-time-series-chart",
+			"statusCode": 301
+		},
+		{
+			"source": "/oZST1BfZfb",
+			"destination": "/code/svelte-time-series-chart",
+			"statusCode": 301
+		},
+		{
+			"source": "/42764/sveltekit-1-0-building-a-blog-that-fetches-from-rss",
+			"destination": "/code/sveltekit-rss-blog",
+			"statusCode": 301
+		},
+		{
+			"source": "/42764/:rest*",
+			"destination": "/code/sveltekit-rss-blog",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/lZZHgzeSVf",
+			"destination": "/code/tic-tac-toe",
+			"statusCode": 301
+		},
+		{
+			"source": "/lZZHgzeSVf",
+			"destination": "/code/tic-tac-toe",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/2wnDjnmFFk",
+			"destination": "/code/translations-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/2wnDjnmFFk",
+			"destination": "/code/translations-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/48068/trying-out-solid-js",
+			"destination": "/code/trying-out-solid-js",
+			"statusCode": 301
+		},
+		{
+			"source": "/48068/:rest*",
+			"destination": "/code/trying-out-solid-js",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/7a6wGkc6cF",
+			"destination": "/code/typography-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/7a6wGkc6cF",
+			"destination": "/code/typography-ts",
+			"statusCode": 301
+		},
+		{
+			"source": "/20679/reference-using-variable-fonts-in-css",
+			"destination": "/code/variable-fonts-in-css",
+			"statusCode": 301
+		},
+		{
+			"source": "/20679/:rest*",
+			"destination": "/code/variable-fonts-in-css",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/2VOIvb9od9",
+			"destination": "/code/vue-click-outside-directive",
+			"statusCode": 301
+		},
+		{
+			"source": "/2VOIvb9od9",
+			"destination": "/code/vue-click-outside-directive",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/2reTxF1s84",
+			"destination": "/code/vue-js-respond-to-scroll-position",
+			"statusCode": 301
+		},
+		{
+			"source": "/2reTxF1s84",
+			"destination": "/code/vue-js-respond-to-scroll-position",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/Il1v5aIvTf",
+			"destination": "/code/vue-navbar-component",
+			"statusCode": 301
+		},
+		{
+			"source": "/Il1v5aIvTf",
+			"destination": "/code/vue-navbar-component",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/qwWYcMDvRe",
+			"destination": "/life/ascii-art",
+			"statusCode": 301
+		},
+		{
+			"source": "/qwWYcMDvRe",
+			"destination": "/life/ascii-art",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/lGEt0rjrQw",
+			"destination": "/life/fire-starting-cooking-kit",
+			"statusCode": 301
+		},
+		{
+			"source": "/lGEt0rjrQw",
+			"destination": "/life/fire-starting-cooking-kit",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/IFGjseESXF",
+			"destination": "/life/gift-ideas",
+			"statusCode": 301
+		},
+		{
+			"source": "/IFGjseESXF",
+			"destination": "/life/gift-ideas",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/AMTbayV7wC",
+			"destination": "/life/moving-and-handling",
+			"statusCode": 301
+		},
+		{
+			"source": "/AMTbayV7wC",
+			"destination": "/life/moving-and-handling",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/hp55atWQ9y",
+			"destination": "/life/quick-notes-2022-12",
+			"statusCode": 301
+		},
+		{
+			"source": "/hp55atWQ9y",
+			"destination": "/life/quick-notes-2022-12",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/m7ZOVZLguu",
+			"destination": "/life/secure-handling-of-information",
+			"statusCode": 301
+		},
+		{
+			"source": "/m7ZOVZLguu",
+			"destination": "/life/secure-handling-of-information",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/hj44Zpa9Ie",
+			"destination": "/life/shopping-list",
+			"statusCode": 301
+		},
+		{
+			"source": "/hj44Zpa9Ie",
+			"destination": "/life/shopping-list",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/vZk4v0gm3S",
+			"destination": "/life/test-note",
+			"statusCode": 301
+		},
+		{
+			"source": "/vZk4v0gm3S",
+			"destination": "/life/test-note",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/6wePRyRN02",
+			"destination": "/life/wordle-scores",
+			"statusCode": 301
+		},
+		{
+			"source": "/6wePRyRN02",
+			"destination": "/life/wordle-scores",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/UtkXgKuAT7",
+			"destination": "/lists/capital-cities-of-the-world",
+			"statusCode": 301
+		},
+		{
+			"source": "/UtkXgKuAT7",
+			"destination": "/lists/capital-cities-of-the-world",
+			"statusCode": 301
+		},
+		{
+			"source": "/42310/20-amazing-collections-for-self-taught-developers",
+			"destination": "/lists/collections-for-self-taught-developers",
+			"statusCode": 301
+		},
+		{
+			"source": "/42310/:rest*",
+			"destination": "/lists/collections-for-self-taught-developers",
+			"statusCode": 301
+		},
+		{
+			"source": "/18724/epic-internet-stuff",
+			"destination": "/lists/epic-internet-stuff",
+			"statusCode": 301
+		},
+		{
+			"source": "/18724/:rest*",
+			"destination": "/lists/epic-internet-stuff",
+			"statusCode": 301
+		},
+		{
+			"source": "/16496/fave-youtube-chanels",
+			"destination": "/lists/fave-youtube-channels",
+			"statusCode": 301
+		},
+		{
+			"source": "/16496/:rest*",
+			"destination": "/lists/fave-youtube-channels",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/4PMVmsToH8",
+			"destination": "/lists/job-search-sites",
+			"statusCode": 301
+		},
+		{
+			"source": "/4PMVmsToH8",
+			"destination": "/lists/job-search-sites",
+			"statusCode": 301
+		},
+		{
+			"source": "/18336/my-top-50-android-apps",
+			"destination": "/lists/my-top-50-android-apps",
+			"statusCode": 301
+		},
+		{
+			"source": "/18336/:rest*",
+			"destination": "/lists/my-top-50-android-apps",
+			"statusCode": 301
+		},
+		{
+			"source": "/21879/my-top-50-windows-apps",
+			"destination": "/lists/my-top-50-windows-apps",
+			"statusCode": 301
+		},
+		{
+			"source": "/21879/:rest*",
+			"destination": "/lists/my-top-50-windows-apps",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/4jMqdUVgDc",
+			"destination": "/lists/my-top-linux-apps",
+			"statusCode": 301
+		},
+		{
+			"source": "/4jMqdUVgDc",
+			"destination": "/lists/my-top-linux-apps",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/XKdszaqB5b",
+			"destination": "/lists/nice-design-snippets",
+			"statusCode": 301
+		},
+		{
+			"source": "/XKdszaqB5b",
+			"destination": "/lists/nice-design-snippets",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/3Ia4JzPw43",
+			"destination": "/lists/referral-codes",
+			"statusCode": 301
+		},
+		{
+			"source": "/3Ia4JzPw43",
+			"destination": "/lists/referral-codes",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/GaBbjJDyfo",
+			"destination": "/lists/social-links",
+			"statusCode": 301
+		},
+		{
+			"source": "/GaBbjJDyfo",
+			"destination": "/lists/social-links",
+			"statusCode": 301
+		},
+		{
+			"source": "/40638/super-useful-css-resources",
+			"destination": "/lists/super-useful-css-resources",
+			"statusCode": 301
+		},
+		{
+			"source": "/40638/:rest*",
+			"destination": "/lists/super-useful-css-resources",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/PmQAAQqMca",
+			"destination": "/lists/useful-github-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/PmQAAQqMca",
+			"destination": "/lists/useful-github-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/13403/aht-gpg-public-key",
+			"destination": "/security/aht-gpg-public-key",
+			"statusCode": 301
+		},
+		{
+			"source": "/13403/:rest*",
+			"destination": "/security/aht-gpg-public-key",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/2vlnIJPg1j",
+			"destination": "/security/ctemplar-bugs",
+			"statusCode": 301
+		},
+		{
+			"source": "/2vlnIJPg1j",
+			"destination": "/security/ctemplar-bugs",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/1256y5RE0i",
+			"destination": "/security/ctemplar-faq",
+			"statusCode": 301
+		},
+		{
+			"source": "/1256y5RE0i",
+			"destination": "/security/ctemplar-faq",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/gf0DtzClTK",
+			"destination": "/security/ctemplar-frontend-code-review",
+			"statusCode": 301
+		},
+		{
+			"source": "/gf0DtzClTK",
+			"destination": "/security/ctemplar-frontend-code-review",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/Lf8bibAXVW",
+			"destination": "/security/ctemplar-security-improvements",
+			"statusCode": 301
+		},
+		{
+			"source": "/Lf8bibAXVW",
+			"destination": "/security/ctemplar-security-improvements",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/jzUEXYqZhB",
+			"destination": "/security/ctemplar-ui-bugs",
+			"statusCode": 301
+		},
+		{
+			"source": "/jzUEXYqZhB",
+			"destination": "/security/ctemplar-ui-bugs",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/Ccr9vHt0vV",
+			"destination": "/security/hack-gadgets-quick-start-guide",
+			"statusCode": 301
+		},
+		{
+			"source": "/Ccr9vHt0vV",
+			"destination": "/security/hack-gadgets-quick-start-guide",
+			"statusCode": 301
+		},
+		{
+			"source": "/18536/reference-infosec-abbreviations",
+			"destination": "/security/infosec-abbreviations",
+			"statusCode": 301
+		},
+		{
+			"source": "/18536/:rest*",
+			"destination": "/security/infosec-abbreviations",
+			"statusCode": 301
+		},
+		{
+			"source": "/17371/introduction-to-digital-privacy-security",
+			"destination": "/security/intro-to-digital-privacy-and-security",
+			"statusCode": 301
+		},
+		{
+			"source": "/17371/:rest*",
+			"destination": "/security/intro-to-digital-privacy-and-security",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/XAvr44LRoa",
+			"destination": "/security/mailfence-held-my-emails-ransom",
+			"statusCode": 301
+		},
+		{
+			"source": "/XAvr44LRoa",
+			"destination": "/security/mailfence-held-my-emails-ransom",
+			"statusCode": 301
+		},
+		{
+			"source": "/14871/my-worry-about-the-future-of-keybase",
+			"destination": "/security/my-worry-about-the-future-of-keybase",
+			"statusCode": 301
+		},
+		{
+			"source": "/14871/:rest*",
+			"destination": "/security/my-worry-about-the-future-of-keybase",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/53cbuJUpzw",
+			"destination": "/security/ntfs-alternate-data-streams",
+			"statusCode": 301
+		},
+		{
+			"source": "/53cbuJUpzw",
+			"destination": "/security/ntfs-alternate-data-streams",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/YHEG4nh56V",
+			"destination": "/security/pgp-public-key",
+			"statusCode": 301
+		},
+		{
+			"source": "/YHEG4nh56V",
+			"destination": "/security/pgp-public-key",
+			"statusCode": 301
+		},
+		{
+			"source": "/35375/comparison-of-private-secure-emai-providers",
+			"destination": "/security/private-email-providers",
+			"statusCode": 301
+		},
+		{
+			"source": "/35375/:rest*",
+			"destination": "/security/private-email-providers",
+			"statusCode": 301
+		},
+		{
+			"source": "/14972/how-to-operate-the-sharkjack",
+			"destination": "/security/sharkjack",
+			"statusCode": 301
+		},
+		{
+			"source": "/14972/:rest*",
+			"destination": "/security/sharkjack",
+			"statusCode": 301
+		},
+		{
+			"source": "/18452/reference-wireshark-display-filters",
+			"destination": "/security/wireshark-display-filters",
+			"statusCode": 301
+		},
+		{
+			"source": "/18452/:rest*",
+			"destination": "/security/wireshark-display-filters",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/gX7c5lsYvW",
+			"destination": "/self-hosting/caching-rust-docker-builds",
+			"statusCode": 301
+		},
+		{
+			"source": "/gX7c5lsYvW",
+			"destination": "/self-hosting/caching-rust-docker-builds",
+			"statusCode": 301
+		},
+		{
+			"source": "/16801/how-to-compile-install-software-on-arch",
+			"destination": "/self-hosting/compile-software-on-arch",
+			"statusCode": 301
+		},
+		{
+			"source": "/16801/:rest*",
+			"destination": "/self-hosting/compile-software-on-arch",
+			"statusCode": 301
+		},
+		{
+			"source": "/25291/dashy-a-self-hosted-home-lab-dashboard",
+			"destination": "/self-hosting/dashy-a-self-hosted-home-lab-dashboard",
+			"statusCode": 301
+		},
+		{
+			"source": "/25291/:rest*",
+			"destination": "/self-hosting/dashy-a-self-hosted-home-lab-dashboard",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/a1gvTPGTEz",
+			"destination": "/self-hosting/dashy-bookmarks-config.yml",
+			"statusCode": 301
+		},
+		{
+			"source": "/a1gvTPGTEz",
+			"destination": "/self-hosting/dashy-bookmarks-config.yml",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/j2F1deljv1",
+			"destination": "/self-hosting/dashy-cloud-backup-worker",
+			"statusCode": 301
+		},
+		{
+			"source": "/j2F1deljv1",
+			"destination": "/self-hosting/dashy-cloud-backup-worker",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/lBNWjjWGUt",
+			"destination": "/self-hosting/dashy-docs",
+			"statusCode": 301
+		},
+		{
+			"source": "/lBNWjjWGUt",
+			"destination": "/self-hosting/dashy-docs",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/HA5Hq5PHFO",
+			"destination": "/self-hosting/dashy-networking-config.yml",
+			"statusCode": 301
+		},
+		{
+			"source": "/HA5Hq5PHFO",
+			"destination": "/self-hosting/dashy-networking-config.yml",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/We3d5inEky",
+			"destination": "/self-hosting/dashy-usage-guide",
+			"statusCode": 301
+		},
+		{
+			"source": "/We3d5inEky",
+			"destination": "/self-hosting/dashy-usage-guide",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/RUi22QSyWe",
+			"destination": "/self-hosting/expose-local-services-with-ngrok",
+			"statusCode": 301
+		},
+		{
+			"source": "/RUi22QSyWe",
+			"destination": "/self-hosting/expose-local-services-with-ngrok",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/ZOg4pw3J8k",
+			"destination": "/self-hosting/how-to-reload-prometheus",
+			"statusCode": 301
+		},
+		{
+			"source": "/ZOg4pw3J8k",
+			"destination": "/self-hosting/how-to-reload-prometheus",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/frKPhkrWVq",
+			"destination": "/self-hosting/install-docker-on-ubuntu",
+			"statusCode": 301
+		},
+		{
+			"source": "/frKPhkrWVq",
+			"destination": "/self-hosting/install-docker-on-ubuntu",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/xyAgKFe7JL",
+			"destination": "/self-hosting/install-golang-on-ubuntu",
+			"statusCode": 301
+		},
+		{
+			"source": "/xyAgKFe7JL",
+			"destination": "/self-hosting/install-golang-on-ubuntu",
+			"statusCode": 301
+		},
+		{
+			"source": "/18842/how-to-mullvad-vpn-using-wireguard-on-opnsense",
+			"destination": "/self-hosting/mullvad-wireguard-on-opnsense",
+			"statusCode": 301
+		},
+		{
+			"source": "/18842/:rest*",
+			"destination": "/self-hosting/mullvad-wireguard-on-opnsense",
+			"statusCode": 301
+		},
+		{
+			"source": "/22798/my-server-setup",
+			"destination": "/self-hosting/my-server-setup",
+			"statusCode": 301
+		},
+		{
+			"source": "/22798/:rest*",
+			"destination": "/self-hosting/my-server-setup",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/yMqhzEVGAq",
+			"destination": "/self-hosting/netlify-custom-domain",
+			"statusCode": 301
+		},
+		{
+			"source": "/yMqhzEVGAq",
+			"destination": "/self-hosting/netlify-custom-domain",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/qTquNEXaSf",
+			"destination": "/self-hosting/opnsense-lets-encrypt",
+			"statusCode": 301
+		},
+		{
+			"source": "/qTquNEXaSf",
+			"destination": "/self-hosting/opnsense-lets-encrypt",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/EzrYRxGLNB",
+			"destination": "/self-hosting/opnsense-restore-from-backup",
+			"statusCode": 301
+		},
+		{
+			"source": "/EzrYRxGLNB",
+			"destination": "/self-hosting/opnsense-restore-from-backup",
+			"statusCode": 301
+		},
+		{
+			"source": "/13402/how-to-enable-disable-pi-hole-from-cli",
+			"destination": "/self-hosting/pi-hole-cli",
+			"statusCode": 301
+		},
+		{
+			"source": "/13402/:rest*",
+			"destination": "/self-hosting/pi-hole-cli",
+			"statusCode": 301
+		},
+		{
+			"source": "/19109/pi-zero-tor-routed-access-point",
+			"destination": "/self-hosting/pi-zero-tor-routed-access-point",
+			"statusCode": 301
+		},
+		{
+			"source": "/19109/:rest*",
+			"destination": "/self-hosting/pi-zero-tor-routed-access-point",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/cvJnwishUv",
+			"destination": "/self-hosting/raspberry-pi-projects-20",
+			"statusCode": 301
+		},
+		{
+			"source": "/cvJnwishUv",
+			"destination": "/self-hosting/raspberry-pi-projects-20",
+			"statusCode": 301
+		},
+		{
+			"source": "/23239/top-25-raspberry-pi-projects",
+			"destination": "/self-hosting/raspberry-pi-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/23239/:rest*",
+			"destination": "/self-hosting/raspberry-pi-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/cRJ6E5IuF1",
+			"destination": "/self-hosting/running-uniswap-v2",
+			"statusCode": 301
+		},
+		{
+			"source": "/cRJ6E5IuF1",
+			"destination": "/self-hosting/running-uniswap-v2",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/htdHccO6hG",
+			"destination": "/self-hosting/setting-up-borg-backups",
+			"statusCode": 301
+		},
+		{
+			"source": "/htdHccO6hG",
+			"destination": "/self-hosting/setting-up-borg-backups",
+			"statusCode": 301
+		},
+		{
+			"source": "/15742/how-to-use-ssh-for-server-authentication",
+			"destination": "/self-hosting/ssh-server-authentication",
+			"statusCode": 301
+		},
+		{
+			"source": "/15742/:rest*",
+			"destination": "/self-hosting/ssh-server-authentication",
+			"statusCode": 301
+		},
+		{
+			"source": "/23745/ssh-tarpit-with-endlessh",
+			"destination": "/self-hosting/ssh-tarpit-with-endlessh",
+			"statusCode": 301
+		},
+		{
+			"source": "/23745/:rest*",
+			"destination": "/self-hosting/ssh-tarpit-with-endlessh",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/7TvtqtSBZg",
+			"destination": "/self-hosting/ssh-tarpit-with-endlessh",
+			"statusCode": 301
+		},
+		{
+			"source": "/7TvtqtSBZg",
+			"destination": "/self-hosting/ssh-tarpit-with-endlessh",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/J1K8TSTwWA",
+			"destination": "/self-hosting/transfer-files-with-scp",
+			"statusCode": 301
+		},
+		{
+			"source": "/J1K8TSTwWA",
+			"destination": "/self-hosting/transfer-files-with-scp",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/0gSfmN1K5P",
+			"destination": "/thoughts/ai-news-2023-04-12",
+			"statusCode": 301
+		},
+		{
+			"source": "/0gSfmN1K5P",
+			"destination": "/thoughts/ai-news-2023-04-12",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/IZpz9oVhl2",
+			"destination": "/thoughts/choosing-a-phone-2022",
+			"statusCode": 301
+		},
+		{
+			"source": "/IZpz9oVhl2",
+			"destination": "/thoughts/choosing-a-phone-2022",
+			"statusCode": 301
+		},
+		{
+			"source": "/18762/expressing-my-gratitude-to-the-universe",
+			"destination": "/thoughts/gratitude",
+			"statusCode": 301
+		},
+		{
+			"source": "/18762/:rest*",
+			"destination": "/thoughts/gratitude",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/0s5s3uOtKj",
+			"destination": "/thoughts/hackathon-wins",
+			"statusCode": 301
+		},
+		{
+			"source": "/0s5s3uOtKj",
+			"destination": "/thoughts/hackathon-wins",
+			"statusCode": 301
+		},
+		{
+			"source": "/13001/hello-world",
+			"destination": "/thoughts/hello-world",
+			"statusCode": 301
+		},
+		{
+			"source": "/13001/:rest*",
+			"destination": "/thoughts/hello-world",
+			"statusCode": 301
+		},
+		{
+			"source": "/24701/my-life-in-months",
+			"destination": "/thoughts/my-life-in-months",
+			"statusCode": 301
+		},
+		{
+			"source": "/24701/:rest*",
+			"destination": "/thoughts/my-life-in-months",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/kuYHyRFOtH",
+			"destination": "/thoughts/my-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/kuYHyRFOtH",
+			"destination": "/thoughts/my-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/t5KaCIoX2q",
+			"destination": "/thoughts/open-source-for-companies",
+			"statusCode": 301
+		},
+		{
+			"source": "/t5KaCIoX2q",
+			"destination": "/thoughts/open-source-for-companies",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/jAs6OYnA6j",
+			"destination": "/thoughts/planning-coding-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/jAs6OYnA6j",
+			"destination": "/thoughts/planning-coding-projects",
+			"statusCode": 301
+		},
+		{
+			"source": "/48239/project-ideas-agile",
+			"destination": "/thoughts/project-ideas-agile",
+			"statusCode": 301
+		},
+		{
+			"source": "/48239/:rest*",
+			"destination": "/thoughts/project-ideas-agile",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/fl2ZfDQS9s",
+			"destination": "/thoughts/smartphone-comparison-2020",
+			"statusCode": 301
+		},
+		{
+			"source": "/fl2ZfDQS9s",
+			"destination": "/thoughts/smartphone-comparison-2020",
+			"statusCode": 301
+		},
+		{
+			"source": "/25192/try",
+			"destination": "/thoughts/try",
+			"statusCode": 301
+		},
+		{
+			"source": "/25192/:rest*",
+			"destination": "/thoughts/try",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/TInVHptbO7",
+			"destination": "/thoughts/vercel-billing-nightmare",
+			"statusCode": 301
+		},
+		{
+			"source": "/TInVHptbO7",
+			"destination": "/thoughts/vercel-billing-nightmare",
+			"statusCode": 301
+		},
+		{
+			"source": "/47804/50-ways-to-bring-in-extra-cash-as-a-developer",
+			"destination": "/thoughts/ways-to-earn-extra-cash-as-a-developer",
+			"statusCode": 301
+		},
+		{
+			"source": "/47804/:rest*",
+			"destination": "/thoughts/ways-to-earn-extra-cash-as-a-developer",
+			"statusCode": 301
+		},
+		{
+			"source": "/25326/ahk-use-arrow-keys-as-modfifiers",
+			"destination": "/tools/ahk-arrow-key-modifiers",
+			"statusCode": 301
+		},
+		{
+			"source": "/25326/:rest*",
+			"destination": "/tools/ahk-arrow-key-modifiers",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/x9Sjv06o9i",
+			"destination": "/tools/ahk-arrow-key-modifiers",
+			"statusCode": 301
+		},
+		{
+			"source": "/x9Sjv06o9i",
+			"destination": "/tools/ahk-arrow-key-modifiers",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/OOwjPjL52o",
+			"destination": "/tools/ahk-auto-correct",
+			"statusCode": 301
+		},
+		{
+			"source": "/OOwjPjL52o",
+			"destination": "/tools/ahk-auto-correct",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/mZCz88425E",
+			"destination": "/tools/basic-linux-commands",
+			"statusCode": 301
+		},
+		{
+			"source": "/mZCz88425E",
+			"destination": "/tools/basic-linux-commands",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/kZm6ansULB",
+			"destination": "/tools/carriage-return-command-not-found",
+			"statusCode": 301
+		},
+		{
+			"source": "/kZm6ansULB",
+			"destination": "/tools/carriage-return-command-not-found",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/CFUSQAy2MC",
+			"destination": "/tools/cli-tools-i-couldnt-live-without",
+			"statusCode": 301
+		},
+		{
+			"source": "/CFUSQAy2MC",
+			"destination": "/tools/cli-tools-i-couldnt-live-without",
+			"statusCode": 301
+		},
+		{
+			"source": "/41983/cli-tools-you-can-t-live-without",
+			"destination": "/tools/cli-tools-you-cant-live-without",
+			"statusCode": 301
+		},
+		{
+			"source": "/41983/:rest*",
+			"destination": "/tools/cli-tools-you-cant-live-without",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/XntAuPsCtp",
+			"destination": "/tools/computer-manual-quick-reference",
+			"statusCode": 301
+		},
+		{
+			"source": "/XntAuPsCtp",
+			"destination": "/tools/computer-manual-quick-reference",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/bPH2yHhC3f",
+			"destination": "/tools/count-lines-of-code-with-cloc",
+			"statusCode": 301
+		},
+		{
+			"source": "/bPH2yHhC3f",
+			"destination": "/tools/count-lines-of-code-with-cloc",
+			"statusCode": 301
+		},
+		{
+			"source": "/23054/pimping-up-your-duckduckgo-search-results",
+			"destination": "/tools/customise-duckduckgo-results",
+			"statusCode": 301
+		},
+		{
+			"source": "/23054/:rest*",
+			"destination": "/tools/customise-duckduckgo-results",
+			"statusCode": 301
+		},
+		{
+			"source": "/40065/50-awesome-dev-tool-tips",
+			"destination": "/tools/dev-tool-tips",
+			"statusCode": 301
+		},
+		{
+			"source": "/40065/:rest*",
+			"destination": "/tools/dev-tool-tips",
+			"statusCode": 301
+		},
+		{
+			"source": "/24099/errors-and-solutions",
+			"destination": "/tools/errors-and-solutions",
+			"statusCode": 301
+		},
+		{
+			"source": "/24099/:rest*",
+			"destination": "/tools/errors-and-solutions",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/OOPbVavcLQ",
+			"destination": "/tools/errors-and-solutions",
+			"statusCode": 301
+		},
+		{
+			"source": "/OOPbVavcLQ",
+			"destination": "/tools/errors-and-solutions",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/SCECNfepuR",
+			"destination": "/tools/espanso-config-example-usage",
+			"statusCode": 301
+		},
+		{
+			"source": "/SCECNfepuR",
+			"destination": "/tools/espanso-config-example-usage",
+			"statusCode": 301
+		},
+		{
+			"source": "/41171/20-git-commands-you-probably-didn-t-know",
+			"destination": "/tools/git-commands-you-didnt-know",
+			"statusCode": 301
+		},
+		{
+			"source": "/41171/:rest*",
+			"destination": "/tools/git-commands-you-didnt-know",
+			"statusCode": 301
+		},
+		{
+			"source": "/17996/quick-tip-git-submodules",
+			"destination": "/tools/git-submodules",
+			"statusCode": 301
+		},
+		{
+			"source": "/17996/:rest*",
+			"destination": "/tools/git-submodules",
+			"statusCode": 301
+		},
+		{
+			"source": "/36402/github-markdown-tricks",
+			"destination": "/tools/github-markdown-tricks",
+			"statusCode": 301
+		},
+		{
+			"source": "/36402/:rest*",
+			"destination": "/tools/github-markdown-tricks",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/V50baRC2u8",
+			"destination": "/tools/handy-info",
+			"statusCode": 301
+		},
+		{
+			"source": "/V50baRC2u8",
+			"destination": "/tools/handy-info",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/HNyekxkuTC",
+			"destination": "/tools/how-to-mirror-a-git-repo",
+			"statusCode": 301
+		},
+		{
+			"source": "/HNyekxkuTC",
+			"destination": "/tools/how-to-mirror-a-git-repo",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/hqeCTdPZHj",
+			"destination": "/tools/how-to-sign-commits-with-gpg",
+			"statusCode": 301
+		},
+		{
+			"source": "/hqeCTdPZHj",
+			"destination": "/tools/how-to-sign-commits-with-gpg",
+			"statusCode": 301
+		},
+		{
+			"source": "/16818/keep-mouse-movin-sh",
+			"destination": "/tools/keep-mouse-movin-sh",
+			"statusCode": 301
+		},
+		{
+			"source": "/16818/:rest*",
+			"destination": "/tools/keep-mouse-movin-sh",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/fnwSednviT",
+			"destination": "/tools/linux-commands-i-forget",
+			"statusCode": 301
+		},
+		{
+			"source": "/fnwSednviT",
+			"destination": "/tools/linux-commands-i-forget",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/nWcfB31ZTD",
+			"destination": "/tools/lists-of-common-misspellings",
+			"statusCode": 301
+		},
+		{
+			"source": "/nWcfB31ZTD",
+			"destination": "/tools/lists-of-common-misspellings",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/B8GXbP6Yk3",
+			"destination": "/tools/markdown-emoji-cheat-sheet",
+			"statusCode": 301
+		},
+		{
+			"source": "/B8GXbP6Yk3",
+			"destination": "/tools/markdown-emoji-cheat-sheet",
+			"statusCode": 301
+		},
+		{
+			"source": "/32456/one-line-web-server",
+			"destination": "/tools/one-line-web-server",
+			"statusCode": 301
+		},
+		{
+			"source": "/32456/:rest*",
+			"destination": "/tools/one-line-web-server",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/QjfD4UFXUS",
+			"destination": "/tools/one-line-web-server",
+			"statusCode": 301
+		},
+		{
+			"source": "/QjfD4UFXUS",
+			"destination": "/tools/one-line-web-server",
+			"statusCode": 301
+		},
+		{
+			"source": "/40473/generate-pretty-code-app-screenshots",
+			"destination": "/tools/pretty-code-screenshots",
+			"statusCode": 301
+		},
+		{
+			"source": "/40473/:rest*",
+			"destination": "/tools/pretty-code-screenshots",
+			"statusCode": 301
+		},
+		{
+			"source": "/23844/quick-how-to-guides",
+			"destination": "/tools/quick-how-to-guides",
+			"statusCode": 301
+		},
+		{
+			"source": "/23844/:rest*",
+			"destination": "/tools/quick-how-to-guides",
+			"statusCode": 301
+		},
+		{
+			"source": "/16988/how-to-remove-all-node_modules-folders",
+			"destination": "/tools/remove-all-node-modules",
+			"statusCode": 301
+		},
+		{
+			"source": "/16988/:rest*",
+			"destination": "/tools/remove-all-node-modules",
+			"statusCode": 301
+		},
+		{
+			"source": "/22944/spelling-auto-correct-system",
+			"destination": "/tools/spelling-auto-correct-system",
+			"statusCode": 301
+		},
+		{
+			"source": "/22944/:rest*",
+			"destination": "/tools/spelling-auto-correct-system",
+			"statusCode": 301
+		},
+		{
+			"source": "/25213/using-espanso-to-boost-efficiency",
+			"destination": "/tools/using-espanso-to-boost-efficiency",
+			"statusCode": 301
+		},
+		{
+			"source": "/25213/:rest*",
+			"destination": "/tools/using-espanso-to-boost-efficiency",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/P6nTmsuRWv",
+			"destination": "/tools/vs-code-keyboard-shortcuts",
+			"statusCode": 301
+		},
+		{
+			"source": "/P6nTmsuRWv",
+			"destination": "/tools/vs-code-keyboard-shortcuts",
+			"statusCode": 301
+		},
+		{
+			"source": "/p/0zNFIsk6mk",
+			"destination": "/tools/words-i-commonly-misspell",
+			"statusCode": 301
+		},
+		{
+			"source": "/0zNFIsk6mk",
+			"destination": "/tools/words-i-commonly-misspell",
+			"statusCode": 301
+		}
+	],
+	"rewrites": [
+		{
+			"source": "/feed",
+			"destination": "/feed.xml"
+		},
+		{
+			"source": "/feed.rss",
+			"destination": "/feed.xml"
+		}
+	],
+	"headers": [
+		{
+			"source": "/(.*)",
+			"headers": [
+				{
+					"key": "Content-Security-Policy",
+					"value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data:; font-src 'self' https: data:; media-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self' https://duckduckgo.com; frame-ancestors 'none'"
+				},
+				{
+					"key": "X-Content-Type-Options",
+					"value": "nosniff"
+				},
+				{
+					"key": "X-Frame-Options",
+					"value": "DENY"
+				},
+				{
+					"key": "Referrer-Policy",
+					"value": "strict-origin-when-cross-origin"
+				},
+				{
+					"key": "Permissions-Policy",
+					"value": "camera=(), geolocation=(), microphone=()"
+				},
+				{
+					"key": "Cross-Origin-Opener-Policy",
+					"value": "same-origin"
+				}
+			]
+		},
+		{
+			"source": "/_astro/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=31536000, immutable"
+				}
+			]
+		},
+		{
+			"source": "/(.*)\\.(md|txt|ts|yml|yaml|toml|sh|py)",
+			"headers": [
+				{
+					"key": "Content-Type",
+					"value": "text/plain; charset=utf-8"
+				}
+			]
+		},
+		{
+			"source": "/(.*)\\.(md|txt|css|js|ts|json|yml|yaml|toml|sh|py)",
+			"headers": [
+				{
+					"key": "X-Robots-Tag",
+					"value": "noindex"
+				}
+			]
+		},
+		{
+			"source": "/og/(.*)",
+			"headers": [
+				{
+					"key": "X-Robots-Tag",
+					"value": "noindex"
+				}
+			]
+		}
+	]
+}

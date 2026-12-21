@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadRedirects, resolve } from '../src/lib/redirects';
+import { vercelJson } from '../src/lib/vercel';
 import legacy from './fixtures/legacy-urls.json';
 
 const rules = loadRedirects();
@@ -29,5 +31,11 @@ describe('old Listed URLs', () => {
 
 	it('send links to raw posts to the raw file, which stylesheets @import', () => {
 		expect(resolve(rules, '/p/cp4JphXIAv')).toBe('/code/callisto-listed.css');
+	});
+});
+
+describe('vercel.json', () => {
+	it('has every redirect and header, so run npm run vercel if this fails', () => {
+		expect(readFileSync('vercel.json', 'utf8')).toBe(vercelJson());
 	});
 });
