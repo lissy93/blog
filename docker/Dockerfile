@@ -32,7 +32,7 @@ FROM nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:04c98c78c1de60ddeada00d7
 LABEL org.opencontainers.image.title="Alicia's Notes" \
       org.opencontainers.image.description="Notes, guides and snippets on code, self-hosting, security and tools" \
       org.opencontainers.image.url="https://notes.aliciasykes.com" \
-      org.opencontainers.image.source="https://github.com/lissy93/notes" \
+      org.opencontainers.image.source="https://github.com/lissy93/blog" \
       org.opencontainers.image.licenses="MIT"
 
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1

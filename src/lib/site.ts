@@ -7,7 +7,7 @@ export const site = {
 	home: 'https://aliciasykes.com',
 	locale: 'en-GB',
 	since: 2020,
-	source: 'https://github.com/Lissy93/notes'
+	source: 'https://github.com/Lissy93/blog'
 };
 
 /* Material icons (Apache-2.0) for the nav chips */

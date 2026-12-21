@@ -63,8 +63,8 @@ You'll need Node.js 26 (see [`.nvmrc`](.nvmrc)) and Git installed, and optionall
 #### Setup Commands
 
 ```
-git clone git@github.com:Lissy93/notes.git
-cd notes
+git clone git@github.com:Lissy93/blog.git
+cd blog
 npm install
 npm run dev
 ```
